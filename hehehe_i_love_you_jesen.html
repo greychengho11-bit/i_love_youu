@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Jesen Athwu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Quicksand', sans-serif; }
+        
+        body {
+            background: linear-gradient(135deg, #ffdde1 0%, #ee9ca7 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Background Hearts */
+        .bg-heart {
+            position: absolute;
+            width: 20px; height: 20px;
+            background: rgba(255,255,255,0.5);
+            transform: rotate(45deg);
+            animation: fly 8s linear infinite;
+            z-index: -1;
+        }
+        .bg-heart::before, .bg-heart::after {
+            content: ''; position: absolute;
+            width: 20px; height: 20px;
+            background: rgba(255,255,255,0.5); border-radius: 50%;
+        }
+        .bg-heart::before { top: -10px; left: 0; }
+        .bg-heart::after { top: 0; left: -10px; }
+        
+        @keyframes fly {
+            0% { top: 110vh; transform: rotate(0deg); opacity: 0; }
+            20% { opacity: 1; }
+            100% { top: -10vh; transform: rotate(360deg); opacity: 0; }
+        }
+
+        /* Login Box */
+        #login-box {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(255, 107, 129, 0.3);
+            width: 90%;
+            max-width: 350px;
+            border: 3px solid #fff;
+        }
+
+        h1 { color: #ff6b81; margin-bottom: 20px; }
+        
+        input {
+            width: 100%; padding: 12px;
+            border: 2px solid #ffd1dc; border-radius: 10px;
+            margin-bottom: 15px; outline: none;
+        }
+        input:focus { border-color: #ff6b81; }
+
+        button.login-btn {
+            background: #ff6b81; color: white;
+            border: none; padding: 12px 30px;
+            border-radius: 20px; font-weight: bold;
+            cursor: pointer; width: 100%;
+            transition: 0.2s;
+        }
+        button.login-btn:hover { background: #ff4757; transform: scale(1.02); }
+
+        /* Main Screen */
+        #main-box { display: none; width: 100%; height: 100%; flex-direction: column; align-items: center; padding: 20px; }
+        
+        .jar {
+            position: relative;
+            width: 320px; height: 380px;
+            background: rgba(255, 255, 255, 0.4);
+            border: 8px solid rgba(255, 255, 255, 0.7);
+            border-radius: 40px 40px 20px 20px;
+            margin-top: 30px;
+            display: flex; flex-wrap: wrap;
+            justify-content: center; align-content: center;
+            gap: 15px; padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .jar::before {
+            content: ''; position: absolute;
+            top: -25px; left: 50%; transform: translateX(-50%);
+            width: 100px; height: 20px;
+            background: #dcdde1; border-radius: 5px;
+        }
+
+        .emoji-btn {
+            font-size: 2.5rem; cursor: pointer;
+            transition: 0.3s; user-select: none;
+        }
+        .emoji-btn:hover { transform: scale(1.4) rotate(15deg); }
+        .emoji-btn:active { transform: scale(0.8); }
+        
+        .clicked { opacity: 0.3; pointer-events: none; filter: grayscale(1); }
+
+        /* Modal */
+        #modal {
+            display: none; position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            justify-content: center; align-items: center;
+            z-index: 100; backdrop-filter: blur(3px);
+        }
+
+        .modal-content {
+            background: white; padding: 30px;
+            border-radius: 20px; width: 85%; max-width: 400px;
+            text-align: center; border: 4px solid #ffd1dc;
+            animation: pop 0.3s ease-out;
+        }
+
+        @keyframes pop {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-text { font-size: 1.1rem; color: #444; line-height: 1.5; margin-bottom: 20px; }
+        
+        .close-modal {
+            background: #7bed9f; color: white;
+            border: none; padding: 10px 25px;
+            border-radius: 15px; font-weight: bold; cursor: pointer;
+        }
+
+        /* Ending */
+        #ending-box {
+            display: none; position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle, #fff5f6 0%, #ffc3c3 100%);
+            flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; z-index: 200; padding: 20px;
+        }
+
+        .end-text {
+            font-size: 1.3rem; color: #e84118;
+            margin-bottom: 30px; font-weight: bold;
+            animation: beat 1.5s infinite;
+        }
+
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <script>
+        function createHearts() {
+            let h = document.createElement('div');
+            h.className = 'bg-heart';
+            h.style.left = Math.random() * 100 + 'vw';
+            h.style.animationDuration = (Math.random() * 3 + 5) + 's';
+            document.body.appendChild(h);
+            setTimeout(() => h.remove(), 8000);
+        }
+        setInterval(createHearts, 600);
+
+        // --- DATA PESAN ---
+        const messages = [
+            { color: 'ungu', text: "kamu bukan cuma hebat dimataku, tapi juga di masa depan yang sedang kamu juvenangkan. aku banggaa bangett sama jesenn athwuuu" },
+            { color: 'biru', text: "kalau duniaa terasa berattt, ingatt yyaaaa... ada akuuu yang selalu jadi tempat pulangmuuu><" },
+            { color: 'pink', text: "kamuu kuattt, kamuu mampuuu, dan kamuuu ndaaa sendiriann, ada greyy disinii yang akan dukungg jecennn athwuu dengan sepenuh hatiiii" },
+            { color: 'merah', text: "teruslahh melangkahh yyaaa thayangg athwuuu.. mimpii kamuu pentingg dann athwuu percayaaa kamu pasti bisaa mencapainyaaaa..." },
+            { color: 'jingga', text: "athwuu jatuh cintaa ituu bukan sama kamuu hari iniii, tapi juga samaa versii hebatmuu di masa depannn" },
+            { color: 'kuning', text: "capee itu wajarr yyaa sayanggg... menyerahh itu no noo sekaliii.. akuu tauu kamuu pejuangg" },
+            { color: 'hijau', text: "selamaa thawmuu masii berusahaa, athwuu akann selaluu adaa di sampingg kamuuu, pegangg tangan kamuuu, peyukk kamuu eyat eyatttt" },
+            { color: 'abu', text: "duniaa bolehh meragukanmuu, tapii GREYYY TIDAKK AKANNN.. buatt greyy jesennn sangatt sangattt luarr biasaaaaaaaaa" },
+            { color: 'putih', text: "semangatt yyaaa cintakuuu, sayangkuuu, duniakuuu, semestakuuu, gantengkuuuu.. semuaaaa lelah kamuuu, capek kamuuu, akan terbayarr.. dan akuu inginn ada di sanaa saat kamuu berhasilll.. akuu temanin kamuu yyaa sayangggg" },
+            { color: 'coklat', text: "kamuuu alasankuu percayaaa bahwaa ada manusia yang berhati malaikattt, yang sangatt baiikkkkkk sekalii dan kuatttt sekaliiii, yaituu kamuuuuu" }
+        ];
+
+        // --- LOGIC ---
+        let clickedCount = 0;
+
+        function checkLogin() {
+            const user = document.getElementById('username').value.toUpperCase();
+            const pass = document.getElementById('password').value.toUpperCase();
+
+            // Validasi : JESEN & ALDY GEOL
+            if (user === "JESEN" && pass === "ALDY GEOL") {
+                document.getElementById('login-box').style.display = 'none';
+                document.getElementById('main-box').style.display = 'flex';
+            } else {
+                alert("Username / Password nya salah nih Jesen! Coba lagi yaa.");
+            }
+        }
+
+        function showMessage(index) {
+            const modal = document.getElementById('modal');
+            const text = document.getElementById('modal-text');
+            const emojiBtn = document.getElementsByClassName('emoji-btn')[index];
+
+            // Cek kalau belum diklik
+            if(emojiBtn.classList.contains('clicked')) return;
+
+            text.innerText = messages[index].text;
+            modal.style.display = 'flex';
+            
+            emojiBtn.classList.add('clicked');
+            clickedCount++;
+
+            // Cek akhir
+            if(clickedCount === 10) {
+                setTimeout(() => {
+                    document.getElementById('main-box').style.display = 'none';
+                    document.getElementById('ending-box').style.display = 'flex';
+                }, 1500);
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+    </script>
+
+    <!-- LOGIN -->
+    <div id="login-box">
+        <h1>❤️ Jesen Akuuu ❤️</h1>
+        <input type="text" id="username" placeholder="Username" autocomplete="off">
+        <input type="password" id="password" placeholder="Password">
+        <button class="login-btn" onclick="checkLogin()">Masuk</button>
+    </div>
+
+    <!-- MAIN (JAR OF HEARTS) -->
+    <div id="main-box">
+        <h2 style="color: #fff; text-shadow: 2px 2px 4px rgba(0,0,0,0.1);">JAR OF HEARTS</h2>
+        <p style="color: #fff; margin-bottom: 10px;">Klik deh button love-nya...</p>
+        
+        <div class="jar">
+            <div class="emoji-btn" onclick="showMessage(0)">🧡</div> <!-- Ungu/Ganti warna pertama -->
+            <div class="emoji-btn" onclick="showMessage(1)">💙</div>
+            <div class="emoji-btn" onclick="showMessage(2)">💗</div>
+            <div class="emoji-btn" onclick="showMessage(3)">❤️</div>
+            <div class="emoji-btn" onclick="showMessage(4)">🧡</div>
+            <div class="emoji-btn" onclick="showMessage(5)">💛</div>
+            <div class="emoji-btn" onclick="showMessage(6)">💚</div>
+            <div class="emoji-btn" onclick="showMessage(7)">💭</div>
+            <div class="emoji-btn" onclick="showMessage(8)">🤍</div>
+            <div class="emoji-btn" onclick="showMessage(9)">🤎</div>
+        </div>
+    </div>
+
+    <!-- MODAL -->
+    <div id="modal">
+        <div class="modal-content">
+            <p id="modal-text" class="modal-text">Pesan...</p>
+            <button class="close-modal" onclick="closeModal()">Makasiiih</button>
+        </div>
+    </div>
+
+    <!-- ENDING -->
+    <div id="ending-box">
+        <div class="end-text">
+            TERIMA KASIH SAYANGGG SUDAH BERKUNJUNGGGG...<br><br>
+            SAMPAI JUMPA KEMBALI YYAAAA..<br><br>
+            I LOVEE YOUUU MORE THAN INFINITYYYYY ❤️
+        </div>
+    </div>
+
+</body>
+</html>
